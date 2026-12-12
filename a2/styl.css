@@ -1,0 +1,48 @@
+/* Voda Janek – návrh A, Klasika V2 (3. kolo)
+   Načítá se až po ../a/styl.css, takže všechno ostatní je stejné jako V1.
+   Jediný rozdíl: služby nejsou karty, které se při rolování skládají, ale 4 velké fotky 2 × 2
+   převzaté ze Středu (text přímo na fotce, myš fotku přiblíží, na každé kartě tlačítko). */
+
+/* širší obsah jen pro tuto sekci – na velkém monitoru jdou fotky skoro od kraje ke kraji */
+.wrap--wide { width: min(100% - 2 * clamp(14px, 1.7vw, 34px), 1760px); }
+.sv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sv__card { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: clamp(460px, 40vw, 680px); color: #fff; background: var(--navy-d); }
+.sv__card > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease); }
+.sv__card::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(14, 17, 40, .05) 0%, rgba(14, 17, 40, .2) 35%, rgba(14, 17, 40, .72) 62%, rgba(14, 17, 40, .93) 100%); }
+.sv__body { width: 100%; padding: clamp(26px, 3vw, 44px); }
+.sv__n { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--lime); }
+.sv__t { margin-top: 8px; font-size: clamp(28px, 2.7vw, 42px); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; color: #fff; }
+.sv__body > p { max-width: 480px; margin-top: 12px; font-size: 16.5px; line-height: 1.55; color: rgba(255, 255, 255, .86); }
+.sv__info { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 14.5px; font-weight: 600; }
+.sv__info li { display: flex; align-items: center; gap: 9px; }
+.sv__info li::before { content: ""; width: 12px; height: 2px; background: var(--lime); }
+/* tlačítko na kartě: menší než hlavní tlačítka, při najetí se vybarví bíle (na tmavé fotce je to čitelnější než modrá) */
+.sv__go { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; height: 48px; margin-top: 22px; padding: 0 20px;
+  background: var(--lime); color: var(--navy); font-size: 15px; font-weight: 700; white-space: nowrap; transition: color .45s var(--ease); }
+.sv__go .ic { font-size: 18px; transition: transform .45s var(--ease); }
+.sv__go::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; transform: scaleX(0); transform-origin: right; transition: transform .55s var(--ease); }
+@media (hover: hover) {
+  .sv__card:hover > img { transform: scale(1.05); }
+  .sv__go:hover::after { transform: scaleX(1); transform-origin: left; }
+  .sv__go:hover .ic { transform: translateX(3px); }
+}
+
+/* tablet: fotky pod sebou */
+@media (max-width: 900px) {
+  .sv { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* mobil: text pod fotkou na modrém podkladu, aby byl čitelný */
+@media (max-width: 760px) {
+  .wrap--wide { width: min(100% - 2 * var(--gut), 1760px); }
+  .sv__card { display: block; min-height: 0; }
+  .sv__card > img { position: relative; z-index: 0; height: auto; aspect-ratio: 16 / 10; }
+  .sv__card::before { display: none; }
+  .sv__body { padding: 22px 22px 26px; background: var(--navy); }
+  .sv__body > p { font-size: 15.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv__card > img, .sv__go, .sv__go::after, .sv__go .ic { transition: none; }
+}
