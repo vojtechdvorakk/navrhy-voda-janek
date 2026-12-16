@@ -81,9 +81,7 @@
     const y = scrollY, vh = innerHeight;
     if (header) {
       header.classList.toggle('is-scrolled', y > 24);
-      const heroEnd = hero ? hero.offsetHeight * 0.85 : vh;
-      header.classList.toggle('is-hidden', y > lastY + 2 && y > heroEnd && !header.classList.contains('menu-open'));
-      if (y < lastY - 2 || y <= heroEnd) header.classList.remove('is-hidden');
+      // hlavička se při posouvání neschovává – menu má být vidět pořád (přání klienta, 4. kolo)
       if (tones.length) {
         const hr = header.getBoundingClientRect(), probe = hr.top + hr.height / 2;
         let tone = 'dark';
