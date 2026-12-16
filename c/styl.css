@@ -118,7 +118,9 @@ body { font-family: var(--f); font-size: 17px; line-height: 1.6; color: var(--te
 
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .tile { position: relative; display: flex; flex-direction: column; min-height: 136px; padding: 18px 20px 18px; border-radius: var(--r); transition: background-color .4s, transform .55s var(--ease), border-color .4s; }
-.tile__n { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: rgba(255, 255, 255, .66); }
+/* 4. kolo: místo čísel malá skutečná fotka (Vojta vybral ze 2 verzí) */
+.tile__foto { width: 66px; height: 66px; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .4); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.tile__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .tile__t { margin-top: auto; padding-top: 18px; font-size: clamp(18px, 1.45vw, 22px); font-weight: 600; line-height: 1.15; letter-spacing: -.018em; }
 .tile__d { margin-top: 4px; font-size: 14.5px; line-height: 1.4; color: rgba(255, 255, 255, .74); }
 .tile__ar { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; font-size: 18px;
@@ -126,6 +128,7 @@ body { font-family: var(--f); font-size: 17px; line-height: 1.6; color: var(--te
 @media (hover: hover) {
   .tile:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .4); transform: translateY(-4px); }
   .tile:hover .tile__ar { background: var(--lime); color: var(--navy); transform: rotate(-45deg); }
+  .tile:hover .tile__foto img { transform: scale(1.12); }
 }
 
 /* ---------- nadpisy sekcí na střed ---------- */
@@ -390,8 +393,8 @@ body { font-family: var(--f); font-size: 17px; line-height: 1.6; color: var(--te
   .hero__rating { margin-top: 12px; padding: 7px 14px; font-size: 13px; }
   .tiles { gap: 8px; }
   .tile { min-height: 96px; padding: 14px 14px 14px; border-radius: 14px; }
-  .tile__n { font-size: 11px; }
-  .tile__t { padding-top: 14px; font-size: 16.5px; }
+  .tile__foto { width: 46px; height: 46px; border-radius: 10px; }
+  .tile__t { padding-top: 10px; font-size: 16.5px; }
   .tile__d { display: none; }
   .tile__ar { top: 10px; right: 10px; width: 30px; height: 30px; font-size: 15px; }
 
